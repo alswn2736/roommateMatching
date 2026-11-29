@@ -27,7 +27,8 @@
     <main class="feedPage">
 		<form id="feedForm" action="${pageContext.request.contextPath}/app/feed" method="get">
 		    <aside class="filterPanel">
-		
+				
+				<%--feed 왼쪽 검색/필터 --%>
 		        <div class="filterSection">
 		            <label for="keywordSearch">키워드 검색</label>
 		            <div class="searchInputWrap">
@@ -72,14 +73,14 @@
 		                <input type="checkbox" class="form-check-input"
 		                       name="sleepTime" value="M"
 		                       ${fn:contains(fn:join(paramValues.sleepTime, ','), 'M') ? 'checked' : ''}>
-		                <span>아침형 (얼리버드)</span>
+		                <span>아침형(얼리버드)</span>
 		            </label>
 		
 		            <label class="filterOption">
 		                <input type="checkbox" class="form-check-input"
 		                       name="sleepTime" value="E"
 		                       ${fn:contains(fn:join(paramValues.sleepTime, ','), 'E') ? 'checked' : ''}>
-		                <span>저녁형 (올빼미)</span>
+		                <span>저녁형(올빼미)</span>
 		            </label>
 		        </div>
 		
@@ -124,7 +125,6 @@
 		    </aside>
 		</form>
 		
-		
         <section class="feedContent">
             <div class="feedToolbar">
                 <h2>
@@ -155,6 +155,24 @@
             
 			<div class="postList" id="postList">
 				<c:forEach var="post" items="${postList}">
+					<c:choose>
+					    <c:when test="${post.majorPublic}">
+					        <c:set var="displayMajor" value="${post.major}" />
+					    </c:when>
+					    <c:otherwise>
+					        <c:set var="displayMajor" value="학과 비공개" />
+					    </c:otherwise>
+					</c:choose>
+					
+					<c:choose>
+					    <c:when test="${post.studentIdPublic}">
+					        <c:set var="displayAuthorInfo" value="${fn:substring(post.studentId, 2, 4)}학번" />
+					    </c:when>
+					    <c:otherwise>
+					        <c:set var="displayAuthorInfo" value="학번 비공개" />
+					    </c:otherwise>
+					</c:choose>
+				
 					<article class="postCard"
 							data-id="${post.postId}"
 							data-writer-id="${post.writerId}"
@@ -167,30 +185,28 @@
 							data-kw-aircon="${post.kwAirCon}"
 							data-kw-clean="${post.kwClean}"
 							data-capacity="${post.capacity}"
-			                data-smoking="${post.kwSmoking == 'Y' ? '흡연가능' : (post.kwSmoking == 'N' ? '비흡연' : '')}"
-			                data-habits="${post.kwSleepTime == 'M' ? '아침형' : (post.kwSleepTime == 'E' ? '저녁형' : '')} 
-			                		${post.kwSensitivity == 'Q' ? '조용한편' : (post.kwSensitivity == 'S' ? '사교적인편' : '')} 
-			                		${post.kwAirCon == 'Y' ? '에어컨빵빵' : ''} ${post.kwClean == 'Y' ? '위생청결철저' : ''}"
 			                data-date="${post.createAt.time}"
 			                data-content="${post.content}"
 			                data-nickname="${post.nickname}"
-			                data-major="${post.major}"
 							data-studentid="${post.studentId}"
-							data-profile="${post.profileImg}"
-							data-author-info="${fn:substring(post.studentId, 2, 4)}학번">
-							
-						<button type="button" class="editPostButton">
-						    수정
-						</button>
+			                data-major="${displayMajor}"
+							data-profile="${not empty post.profileImg ? pageContext.request.contextPath : ''}${post.profileImg}"
+							data-author-info="${displayAuthorInfo}">
+						
+						<%-- 로그인한 사용자가 작성한 게시글에만 수정 버튼이 보이도록 함 --%>
+						<c:if test="${not empty sessionScope.loginMember and post.writerId == sessionScope.loginMember.studentId}">
+						    <button type="button" class="editPostButton">
+						        수정
+						    </button>
+						</c:if>
 						
 			            <div class="avatar">
 						    <c:choose>
 						        <c:when test="${not empty post.profileImg}">
-						            <img src="${post.profileImg}" alt="프로필 이미지">
+						            <img
+						                src="${pageContext.request.contextPath}${post.profileImg}"
+						                alt="프로필 이미지">
 						        </c:when>
-						        <c:otherwise>
-						            <span>룸</span>
-						        </c:otherwise>
 						    </c:choose>
 						</div>
 			
@@ -212,11 +228,11 @@
 			
 			                <div class="postTags">
 			                    <c:if test="${post.kwSleepTime == 'M'}">
-			                        <span>#아침형</span>
+			                        <span>#아침형(얼리버드)</span>
 			                    </c:if>
 			
 			                    <c:if test="${post.kwSleepTime == 'E'}">
-			                        <span>#저녁형</span>
+			                        <span>#저녁형(올빼미)</span>
 			                    </c:if>
 			
 			                    <c:if test="${post.kwSensitivity == 'Q'}">
@@ -251,7 +267,15 @@
 							        <strong>
 							            <c:out value="${post.nickname}" default="익명" />
 							        </strong>
-							        (<c:out value="${fn:substring(post.studentId, 2, 4)}" />학번)
+							        
+							        <c:choose>
+									    <c:when test="${post.studentIdPublic}">
+									        (<c:out value="${fn:substring(post.studentId, 2, 4)}" />학번)
+									    </c:when>
+									    <c:otherwise>
+									        (학번 비공개)
+									    </c:otherwise>
+									</c:choose>
 							    </span>
 			                </div>
 			            </div>

@@ -29,6 +29,7 @@ public class FeedController implements Controller {
         List<PostDTO> postList = manager.findPostList(keyword, smoking, sleepTime, sensitivity, airCon, clean, sort);
         request.setAttribute("postList", postList);
         request.setAttribute("postCount", postList.size());
+        request.setAttribute("loginMember", request.getSession().getAttribute("loginMember"));
         
         return "/views/feed/feed.jsp";
     }
