@@ -23,9 +23,17 @@ public class MyPostDTO {
         }
     }
 
-    /** 작성자 본인을 포함한 정원이 다 찼는지 (capacity = 방 인원) */
+    /**
+     * 모집 인원이 다 찼는지.
+     * post.capacity = 작성자를 제외한 모집 인원 (feed 기준: 2인실 = 1, 4인실 = 3)
+     */
     public static boolean isFull(PostDTO p) {
-        return p.getCapacity() > 0 && p.getAcceptedCount() + 1 >= p.getCapacity();
+        return p.getCapacity() > 0 && p.getAcceptedCount() >= p.getCapacity();
+    }
+
+    /** 방 인원 = 모집 인원 + 작성자 본인 (2인실, 4인실) */
+    public static int roomSize(PostDTO p) {
+        return p.getCapacity() + 1;
     }
 
     public static boolean isRecruiting(PostDTO p) {
@@ -49,7 +57,7 @@ public class MyPostDTO {
     }
 
     public String getRoomLabel() {
-        return post == null || post.getCapacity() <= 0 ? "인원 미정" : post.getCapacity() + "인실 희망";
+        return post == null || post.getCapacity() <= 0 ? "인원 미정" : roomSize(post) + "인실 희망";
     }
 
     public PostDTO getPost() { return post; }

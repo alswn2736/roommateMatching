@@ -316,7 +316,10 @@ public class GroupService {
                 if (!rs.next()) {
                     throw new GroupException(404,"모집글이 없습니다.");
                 }
-                int writer = rs.getInt(1), capacity = rs.getInt(2);
+                // post.capacity = 작성자를 제외한 모집 인원 (feed 기준: 2인실 = 1, 4인실 = 3)
+                // 그룹 인원(groups.capacity)은 작성자를 포함한 방 인원으로 저장한다.
+                int writer = rs.getInt(1), recruit = rs.getInt(2);
+                int capacity = recruit + 1;
                 List<GroupDTO> existing = new GroupDAO().findByGroup(conn, (long) postId);
                 if (!existing.isEmpty()) {
                     return existing.get(0);
@@ -328,7 +331,7 @@ public class GroupService {
                         members.add(a.getApplicantId());
                     }
                 }
-                if (capacity<2 || members.size() != capacity) {
+                if (recruit<1 || members.size() != capacity) {
                     throw new GroupException(409,"수락 인원이 정원과 일치해야 합니다.");
                 }
                 GroupDTO group = new GroupDTO(postId, capacity, year, semester, GroupDTO.ACTIVE);
