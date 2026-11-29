@@ -13,6 +13,10 @@ public class WriteController implements Controller {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        // 로그인 여부 확인
+        if (!SessionUtil.isLogin(request)) {
+            return "redirect:/app/login";
+        }
 
         request.setCharacterEncoding("UTF-8");
 
@@ -34,7 +38,7 @@ public class WriteController implements Controller {
                 post.setCapacity(3);
             }
             
-         // 생활 습관 기본값
+            // 생활 습관 기본값
             post.setKwSmoking(null);
             post.setKwSleepTime(null);
             post.setKwSensitivity(null);
