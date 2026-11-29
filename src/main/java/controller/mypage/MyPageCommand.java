@@ -9,6 +9,8 @@ import controller.Command;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.domain.User;
+import model.dto.UserDTO;
 import model.dto.mypage.ProfileView;
 import model.service.MyPageService;
 import model.service.UserNotFoundException;
@@ -40,6 +42,27 @@ public abstract class MyPageCommand implements Command {
         } catch (UserNotFoundException e) {
             SessionUtil.logout(request);
             return null;
+        }
+    }
+
+    /**
+     * 프로필이 바뀐 뒤 세션의 로그인 정보(loginMember)를 DB 최신값으로 교체한다.
+     * auth 의 User 객체는 값을 바꿀 수 없어서 새로 만들어 넣는다.
+     * → 공통 헤더(feed, group 화면 포함)의 사진·닉네임이 다시 로그인하지 않아도 바로 바뀐다.
+     */
+    protected void refreshLoginUser(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            return;
+        }
+        try {
+            UserDTO dto = service.findUser(loginId(request));
+            if (dto != null) {
+                session.setAttribute(SessionUtil.LOGIN_USER, new User(dto));
+            }
+        } catch (SQLException e) {
+            // 세션 갱신 실패는 화면 동작에 치명적이지 않으므로 기록만 남긴다
+            e.printStackTrace();
         }
     }
 

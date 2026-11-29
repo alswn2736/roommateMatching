@@ -42,6 +42,7 @@ public class ProfileImgCommand extends MyPageCommand {
             String ext = validate(part);
             String saved = save(part, ext);
             service.updateProfileImg(me, saved);
+            refreshLoginUser(request); // 헤더 사진도 바로 바뀌도록 세션 갱신
             setFlash(request, "success", "프로필 사진이 변경되었습니다.");
         } catch (MyPageException e) {
             setFlash(request, "error", e.getMessage());

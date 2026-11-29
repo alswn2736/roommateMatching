@@ -19,6 +19,7 @@ public class VisibilityCommand extends MyPageCommand {
         } catch (MyPageException e) {
             return json(response, false, e.getMessage());
         }
+        refreshLoginUser(request); // 세션의 공개 여부 값도 최신으로
         Map<String, Object> extra = new HashMap<String, Object>();
         extra.put("field", field);
         extra.put("value", open ? "Y" : "N");
