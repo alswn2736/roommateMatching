@@ -13,7 +13,6 @@ import model.group.GroupException;
 
 import model.dao.ApplyDAO;
 import model.dao.ChatDAO;
-import model.dao.PostDAO;
 import model.dao.UserDAO;
 import model.dto.ApplyDTO;
 import model.dto.ChatDTO;
@@ -42,7 +41,6 @@ public class MyPageService {
 
     private final ApplyDAO applyDAO = new ApplyDAO();
     private final ChatDAO chatDAO = new ChatDAO();
-    private final PostDAO postDAO = new PostDAO();
 
     private final SqlSessionFactory factory;
 
@@ -189,7 +187,7 @@ public class MyPageService {
             MyPageMapper m = session.getMapper(MyPageMapper.class);
             try {
                 ApplyDTO apply = lockApplication(conn, m, applyId);
-                PostDTO post = apply == null ? null : postDAO.getPost(conn, apply.getPostId());
+                PostDTO post = apply == null ? null : m.selectPostBasic(apply.getPostId());
                 if (apply == null || post == null || post.getWriterId() != me) {
                     throw new MyPageException("처리할 수 없는 신청입니다.");
                 }
@@ -246,8 +244,9 @@ public class MyPageService {
     public void rejectApply(int me, int applyId) throws SQLException, MyPageException {
         try (SqlSession session = openSession()) {
             Connection conn = session.getConnection();
-            ApplyDTO apply = lockApplication(conn, session.getMapper(MyPageMapper.class), applyId);
-            PostDTO post = apply == null ? null : postDAO.getPost(conn, apply.getPostId());
+            MyPageMapper m = session.getMapper(MyPageMapper.class);
+            ApplyDTO apply = lockApplication(conn, m, applyId);
+            PostDTO post = apply == null ? null : m.selectPostBasic(apply.getPostId());
             if (apply == null || post == null || post.getWriterId() != me) {
                 throw new MyPageException("처리할 수 없는 신청입니다.");
             }
@@ -264,13 +263,13 @@ public class MyPageService {
     // ============================================================
 
     /** 모집글 작성자 또는 신청자 본인만 채팅에 접근할 수 있다 */
-    private ApplyDTO checkChatAccess(Connection conn, int me, int applyId) throws SQLException, MyPageException {
-        ApplyDTO apply = applyDAO.selectOne(conn, applyId);
+    private ApplyDTO checkChatAccess(SqlSession session, int me, int applyId) throws SQLException, MyPageException {
+        ApplyDTO apply = applyDAO.selectOne(session.getConnection(), applyId);
         if (apply == null) {
             throw new MyPageException("존재하지 않는 채팅입니다.");
         }
         if (apply.getApplicantId() != me) {
-            PostDTO post = postDAO.getPost(conn, apply.getPostId());
+            PostDTO post = session.getMapper(MyPageMapper.class).selectPostBasic(apply.getPostId());
             if (post == null || post.getWriterId() != me) {
                 throw new MyPageException("채팅에 접근할 권한이 없습니다.");
             }
@@ -280,9 +279,8 @@ public class MyPageService {
 
     public List<ChatDTO> getChats(int me, int applyId, int afterMsgId) throws SQLException, MyPageException {
         try (SqlSession session = openSession()) {
-            Connection conn = session.getConnection();
-            checkChatAccess(conn, me, applyId);
-            return chatDAO.selectAfter(conn, applyId, Math.max(afterMsgId, 0));
+            checkChatAccess(session, me, applyId);
+            return chatDAO.selectAfter(session.getConnection(), applyId, Math.max(afterMsgId, 0));
         }
     }
 
@@ -296,7 +294,7 @@ public class MyPageService {
         }
         try (SqlSession session = openSession()) {
             Connection conn = session.getConnection();
-            ApplyDTO apply = checkChatAccess(conn, me, applyId);
+            ApplyDTO apply = checkChatAccess(session, me, applyId);
             if (ApplyDTO.REJECTED.equals(apply.getStatus())) {
                 throw new MyPageException("거절된 신청에는 메시지를 보낼 수 없습니다.");
             }
