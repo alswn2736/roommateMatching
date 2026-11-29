@@ -5,8 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import controller.Controller;
-import model.dao.PostManager;
 import model.dto.PostDTO;
+import model.service.feed.PostManager;
 import util.SessionUtil;
 
 public class WriteController implements Controller {

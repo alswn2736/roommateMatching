@@ -5,8 +5,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import controller.Controller;
-import model.dao.ApplyManager;
 import model.dto.ApplyDTO;
+import model.service.feed.ApplyManager;
 import util.SessionUtil;
 
 public class ApplyController implements Controller {

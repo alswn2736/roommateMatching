@@ -1,10 +1,11 @@
 
-package model.dao;
+package model.service.feed;
 
 import java.sql.Connection;
 import java.sql.Timestamp;
 import java.util.List;
 
+import model.dao.PostDAO;
 import model.dto.PostDTO;
 import util.feed.JDBCUtil;
 

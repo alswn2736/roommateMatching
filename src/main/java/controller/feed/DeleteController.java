@@ -2,9 +2,8 @@ package controller.feed;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
+import model.service.feed.PostManager;
 import controller.Controller;
-import model.dao.PostManager;
 import util.SessionUtil;
 
 public class DeleteController implements Controller {
