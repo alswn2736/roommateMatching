@@ -7,24 +7,25 @@ import jakarta.servlet.http.HttpServletResponse;
 import controller.Controller;
 import model.dao.ApplyManager;
 import model.dto.ApplyDTO;
+import util.SessionUtil;
 
 public class ApplyController implements Controller {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
         request.setCharacterEncoding("UTF-8");
-
+        
         if (request.getMethod().equalsIgnoreCase("POST")) {
             ApplyDTO apply = new ApplyDTO();
-
-            // 임시ID (로그인 기능 연결 전)
-            apply.setApplicantId(20260002);
-
+            
+            int studentId = SessionUtil.getLoginStudentId(request);
+            apply.setApplicantId(studentId);
+            
             apply.setPostId(Integer.parseInt(request.getParameter("postId")));
             apply.setIntroduction(request.getParameter("introduction"));
-
+            
             ApplyManager manager = ApplyManager.getInstance();
-
+            
             try {
                 manager.createApply(apply);
                 request.getSession().setAttribute("applyMessage", "신청이 완료되었습니다.");
@@ -32,7 +33,7 @@ public class ApplyController implements Controller {
                 request.getSession().setAttribute("applyMessage", e.getMessage());
             }
         }
-
+        
         return "redirect:/app/feed";
     }
 }

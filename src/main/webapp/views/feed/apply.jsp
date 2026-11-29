@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=utf-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <div class="modalOverlay" id="applyModalOverlay" hidden>
     <section class="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
@@ -16,21 +17,25 @@
             <h3>내 공개 정보 미리보기</h3>
             
             <div class="publicInfoRows">
-                <div class="publicInfoRow">
-                    <span>이름</span>
-                    <strong>김*재</strong>
-                </div>
-
-                <div class="publicInfoRow">
-                    <span>학번</span>
-                    <strong>20학번</strong>
-                </div>
-
-                <div class="publicInfoRow">
-                    <span>흡연</span>
-                    <strong>비흡연</strong>
-                </div>
-            </div>
+			    <div class="publicInfoRow">
+			        <span>닉네임</span>
+			        <strong><c:out value="${loginMember.nickname}" /></strong>
+			    </div>
+			
+			    <div class="publicInfoRow">
+			        <span>학번</span>
+			        <strong>
+						<c:choose>
+			                <c:when test="${loginMember.studentIdPublic}">
+			           			<c:out value="${fn:substring(loginMember.studentId, 2, 4)}" />학번
+			                </c:when>
+			            	<c:otherwise>
+			                    비공개
+			                </c:otherwise>
+			            </c:choose>
+			        </strong>
+			    </div>
+			</div>
         </div>
         
         <form id="applyForm" class="applyForm" action="${pageContext.request.contextPath}/app/feed/apply" method="post">

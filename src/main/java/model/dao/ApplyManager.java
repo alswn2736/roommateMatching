@@ -4,12 +4,14 @@ package model.dao;
 import java.sql.Connection;
 
 import model.dto.ApplyDTO;
+import model.dto.PostDTO;
 import util.feed.JDBCUtil;
 
 public class ApplyManager {
 
     private static ApplyManager applyMan = new ApplyManager();
-
+    
+    private PostDAO postDAO = new PostDAO();
     private ApplyDAO applyDAO = new ApplyDAO();
 
     private ApplyManager() {}
@@ -20,14 +22,20 @@ public class ApplyManager {
 
     // 모집 신청 등록
     public void createApply(ApplyDTO apply) throws Exception {
-
+        
         JDBCUtil jdbc = new JDBCUtil();
-
+        
         try (Connection conn = jdbc.getConnection()) {
-
             conn.setAutoCommit(false);
-
+            
             try {
+                //모집글 작성자 확인
+                PostDTO post = postDAO.getPost(conn, apply.getPostId());
+                
+                if (post.getWriterId() == apply.getApplicantId()) {
+                    throw new IllegalArgumentException("자신이 작성한 모집글에는 신청할 수 없습니다.");
+                }
+                
                 // 중복 신청 확인
                 boolean exists = applyDAO.existsByPostAndApplicant(
                         conn, apply.getPostId(), apply.getApplicantId());
