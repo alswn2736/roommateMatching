@@ -5,7 +5,7 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import model.dto.mypage.MyGroupDTO;
+import model.dto.MyGroupDTO;
 
 /** GET /mypage/matched : 현재 그룹(ACTIVE) + 지난 그룹 목록 */
 public class MatchedCommand extends MyPageCommand {

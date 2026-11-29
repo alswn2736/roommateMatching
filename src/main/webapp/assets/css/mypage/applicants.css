@@ -540,3 +540,34 @@ line-height: normal;
 .recruitedCard .arrowToggleChevron {
     transform: none;
 }
+
+
+/* ===== 내가 신청한 모집글 ===== */
+.appliedTitle {
+    margin-top: 16px;
+}
+
+.applyStatusBadge {
+    display: flex;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.applyStatusBadge > span {
+    font-family: Inter, "Noto Sans KR";
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.applyStatusBadge.pending { background: #F4E5EA; }
+.applyStatusBadge.pending > span { color: #7A273F; }
+.applyStatusBadge.accepted { background: #DEF7EC; }
+.applyStatusBadge.accepted > span { color: #03543F; }
+.applyStatusBadge.rejected { background: #E5E7EB; }
+.applyStatusBadge.rejected > span { color: #4B5563; }
+
+.chatClosedNote {
+    color: #7C6F72;
+    font-family: Inter, "Noto Sans KR";
+    font-size: 12px;
+}

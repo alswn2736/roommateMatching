@@ -1,6 +1,5 @@
-package model.dto.mypage;
+package model.dto;
 
-import model.dto.UserDTO;
 
 /**
  * 화면 표시용 사용자 정보 (비밀번호 제외).

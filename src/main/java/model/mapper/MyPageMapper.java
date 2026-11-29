@@ -6,8 +6,9 @@ import org.apache.ibatis.annotations.Param;
 
 import model.dto.GroupDTO;
 import model.dto.PostDTO;
-import model.dto.mypage.ApplicantDTO;
-import model.dto.mypage.ProfileView;
+import model.dto.ApplicantDTO;
+import model.dto.AppliedDTO;
+import model.dto.ProfileView;
 
 /** 마이페이지 전용 MyBatis 매퍼 (SQL 은 MyPageMapper.xml) */
 public interface MyPageMapper {
@@ -24,6 +25,9 @@ public interface MyPageMapper {
     List<PostDTO> selectPostsByWriter(int writerId);
 
     List<ApplicantDTO> selectApplicantsByPost(int postId);
+
+    /** 내가 신청한 모집글 목록 (신청자 입장) */
+    List<AppliedDTO> selectMyApplications(int applicantId);
 
     /** 수락·거절·채팅 권한 확인에 필요한 컬럼만 조회 (feed 의 PostDAO 변경에 영향받지 않도록) */
     PostDTO selectPostBasic(int postId);

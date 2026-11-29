@@ -1,15 +1,18 @@
-package model.dto.mypage;
+package model.dto;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import model.dto.PostDTO;
 
 /** 신청자 관리 화면: 내가 쓴 모집글 1개 + 신청자 목록 */
 public class MyPostDTO {
 
-    /** 모집이 끝난 글의 status 값 (모집완료) */
-    public static final String CLOSED = "CLOSED";
+    /**
+     * 모집글 상태 값 (feed 기준, DB 컬럼 post.status 는 CHAR(1))
+     *   'Y' = 모집중, 'N' = 모집완료
+     */
+    public static final String RECRUITING = "Y";
+    public static final String CLOSED = "N";
 
     private PostDTO post;
     private List<ApplicantDTO> applicants = new ArrayList<ApplicantDTO>();
@@ -38,9 +41,10 @@ public class MyPostDTO {
 
     public static boolean isRecruiting(PostDTO p) {
         String s = p.getStatus();
+        // 'N' 이 feed 의 모집완료 값. 예전에 쓰던 값(CLOSED 등)도 마감으로 인정한다.
         boolean closedStatus = s != null
-                && (CLOSED.equalsIgnoreCase(s) || "DONE".equalsIgnoreCase(s)
-                    || "COMPLETE".equalsIgnoreCase(s) || "모집완료".equals(s));
+                && (CLOSED.equalsIgnoreCase(s.trim()) || "CLOSED".equalsIgnoreCase(s)
+                    || "DONE".equalsIgnoreCase(s) || "COMPLETE".equalsIgnoreCase(s) || "모집완료".equals(s));
         return !closedStatus && !isFull(p);
     }
 

@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import model.domain.User;
 import model.dto.UserDTO;
-import model.dto.mypage.ProfileView;
+import model.dto.ProfileView;
 import model.service.MyPageService;
 import model.service.UserNotFoundException;
 import util.JsonUtil;
