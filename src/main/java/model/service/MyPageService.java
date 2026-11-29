@@ -82,6 +82,13 @@ public class MyPageService {
         }
     }
 
+    /** DB 의 최신 사용자 정보 (세션의 로그인 정보를 갱신할 때 사용). 없으면 null */
+    public UserDTO findUser(int studentId) throws SQLException {
+        try (SqlSession session = openSession()) {
+            return new UserDAO(session.getConnection()).selectById(studentId);
+        }
+    }
+
     // ============================================================
     // 프로필 관리
     // ============================================================
