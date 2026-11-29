@@ -25,6 +25,9 @@ public interface MyPageMapper {
 
     List<ApplicantDTO> selectApplicantsByPost(int postId);
 
+    /** 수락·거절·채팅 권한 확인에 필요한 컬럼만 조회 (feed 의 PostDAO 변경에 영향받지 않도록) */
+    PostDTO selectPostBasic(int postId);
+
     Integer lockPost(int postId);
 
     int increaseAcceptedCount(int postId);
