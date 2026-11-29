@@ -9,6 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import util.SessionUtil;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,13 +30,21 @@ public class DispatcherServlet extends HttpServlet {
     @Override
     protected void service(HttpServletRequest request, HttpServletResponse response)
         throws ServletException, IOException {
-        logger.debug("Method : {}, Request URI : {}, ServletPath : {}",
-                request.getMethod(), request.getRequestURI(), request.getServletPath());
         String contextPath = request.getContextPath();
         String servletPath = request.getServletPath();
 
         if (request.getPathInfo() != null) {
             servletPath += request.getPathInfo();
+        }
+        
+        logger.debug("Session ID: {}, Login: {}",
+                request.getSession(false) == null ? "없음" : request.getSession(false).getId(),
+                SessionUtil.isLogin(request));
+        
+        // 피드 관련 요청은 로그인 필요
+        if (servletPath.startsWith("/app/feed") && !SessionUtil.isLogin(request)) {
+            response.sendRedirect(contextPath + "/app/login");
+            return;
         }
         
         // URL 중 servletPath에 대응되는 controller를 구함
