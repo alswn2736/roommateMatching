@@ -1,4 +1,3 @@
-
 package controller;
 
 import java.io.IOException;
@@ -36,10 +35,6 @@ public class DispatcherServlet extends HttpServlet {
         if (request.getPathInfo() != null) {
             servletPath += request.getPathInfo();
         }
-        
-        logger.debug("Session ID: {}, Login: {}",
-                request.getSession(false) == null ? "없음" : request.getSession(false).getId(),
-                SessionUtil.isLogin(request));
         
         // 피드 관련 요청은 로그인 필요
         if (servletPath.startsWith("/app/feed") && !SessionUtil.isLogin(request)) {
