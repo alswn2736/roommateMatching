@@ -1,8 +1,7 @@
-package model.dto.mypage;
+package model.dto;
 
 import java.sql.Timestamp;
 
-import model.dto.ApplyDTO;
 
 /** 신청자 관리 화면: 신청(apply) 1건 + 신청자(users) 정보 */
 public class ApplicantDTO extends ProfileView {

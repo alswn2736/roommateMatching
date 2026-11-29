@@ -36,11 +36,13 @@ class MyPageGroupIntegrationTest {
             factory = new SqlSessionFactoryBuilder().build(reader, props);
         }
         mypage = new MyPageService(factory);
-        for (String column : new String[]{"kwsmoking", "kwsleeptime", "kwsensitivity", "kwaircon", "kwclean", "status", "content"}) {
+        for (String column : new String[]{"kwsmoking", "kwsleeptime", "kwsensitivity", "kwaircon", "kwclean", "content"}) {
             db.execute("ALTER TABLE post ADD " + column + " VARCHAR(100)");
         }
+        // 실제 DB 와 같이 post.status 는 CHAR(1): 'Y' = 모집중, 'N' = 모집완료 (feed 기준)
+        db.execute("ALTER TABLE post ADD status CHAR(1)");
         db.execute("ALTER TABLE post ADD createat TIMESTAMP");
-        db.execute("UPDATE post SET acceptedcount=0,status='OPEN' WHERE postid=300");
+        db.execute("UPDATE post SET acceptedcount=0,status='Y' WHERE postid=300");
         db.execute("UPDATE apply SET status='PENDING' WHERE postid=300");
     }
 
@@ -55,7 +57,7 @@ class MyPageGroupIntegrationTest {
         assertEquals(1, db.count("SELECT COUNT(*) FROM groups WHERE groupid=300"));
         assertEquals(2, db.service.getDetail(300, 2).getMembers().size());
         assertEquals("새 모집글", db.service.getDetail(300, 2).getTitle());
-        assertEquals(1, db.count("SELECT COUNT(*) FROM post WHERE postid=300 AND status='CLOSED' AND acceptedcount=1"));
+        assertEquals(1, db.count("SELECT COUNT(*) FROM post WHERE postid=300 AND status='N' AND acceptedcount=1"));
         try {
             mypage.acceptApply(1, 1);
             fail("처리한 신청은 다시 수락할 수 없어야 함");
@@ -73,7 +75,7 @@ class MyPageGroupIntegrationTest {
             assertNotNull(expected);
         }
         assertEquals(1, db.count("SELECT COUNT(*) FROM apply WHERE applyid=1 AND status='PENDING'"));
-        assertEquals(1, db.count("SELECT COUNT(*) FROM post WHERE postid=300 AND status='OPEN' AND acceptedcount=0"));
+        assertEquals(1, db.count("SELECT COUNT(*) FROM post WHERE postid=300 AND status='Y' AND acceptedcount=0"));
         assertEquals(0, db.count("SELECT COUNT(*) FROM group_member WHERE groupid=300"));
     }
 

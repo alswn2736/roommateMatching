@@ -1,9 +1,8 @@
-package model.dto.mypage;
+package model.dto;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import model.dto.GroupDTO;
 
 /** 매칭 정보 화면: 내가 속한 그룹 1개 + 멤버 목록 */
 public class MyGroupDTO {

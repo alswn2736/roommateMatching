@@ -19,10 +19,11 @@ import model.dto.ChatDTO;
 import model.dto.GroupDTO;
 import model.dto.PostDTO;
 import model.dto.UserDTO;
-import model.dto.mypage.ApplicantDTO;
-import model.dto.mypage.MyGroupDTO;
-import model.dto.mypage.MyPostDTO;
-import model.dto.mypage.ProfileView;
+import model.dto.ApplicantDTO;
+import model.dto.AppliedDTO;
+import model.dto.MyGroupDTO;
+import model.dto.MyPostDTO;
+import model.dto.ProfileView;
 import model.mapper.MyPageMapper;
 import model.util.auth.PasswordUtil;
 import util.MyBatisUtil;
@@ -181,6 +182,13 @@ public class MyPageService {
             }
         }
         return result;
+    }
+
+    /** 내가 신청한 모집글 목록 (신청자 입장에서 상태 확인·채팅용) */
+    public List<AppliedDTO> getMyApplications(int applicantId) {
+        try (SqlSession session = openSession()) {
+            return session.getMapper(MyPageMapper.class).selectMyApplications(applicantId);
+        }
     }
 
     /**

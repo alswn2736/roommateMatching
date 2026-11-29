@@ -45,6 +45,8 @@
         this.loading = false;
 
         var self = this;
+        // 거절된 신청은 입력창이 없다(읽기 전용) → 전송 이벤트를 붙이지 않음
+        if (!this.input || !this.sendBtn) return;
         this.sendBtn.addEventListener('click', function () { self.send(); });
         this.input.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' && !e.isComposing) {
@@ -109,7 +111,7 @@
         var self = this;
         self.load();
         self.timer = setInterval(function () { self.load(); }, POLL_MS);
-        self.input.focus();
+        if (self.input) self.input.focus();
     };
 
     Chat.prototype.stop = function () {
@@ -119,6 +121,7 @@
 
     Chat.prototype.send = function () {
         var self = this;
+        if (!self.input) return;
         var content = self.input.value.trim();
         if (!content) return;
         self.sendBtn.disabled = true;
