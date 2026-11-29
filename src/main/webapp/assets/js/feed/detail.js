@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const overlay = document.getElementById("detailModalOverlay");
     const closeButton = document.getElementById("closeDetailModal");
     const applyButton = document.getElementById("openApplyModal");
+	const detailCapacity = document.getElementById("detailCapacity");
 
     if (!overlay) {
         console.error("detailModalOverlay를 찾을 수 없습니다.");
@@ -20,7 +21,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const tagContainer = document.getElementById("detailTags");
 
     const avatarImage = document.getElementById("detailAvatarImage");
-    const avatarFallback = document.getElementById("detailAvatarFallback");
 	
     const defaultDescription =
         "새 학기를 함께할 조용하고 깔끔한 룸메이트를 찾고 있습니다. 아침형 생활 패턴을 가지신 분과 좋은 메이트가 되고 싶어요! 시험 기간에도 서로 조용하며 배려할 줄 아는 분이면 좋겠습니다. 편하게 연락주세요!";
@@ -38,41 +38,55 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 		
         if (detailAuthorName) {
-            detailAuthorName.textContent = card.dataset.author || "";
+            detailAuthorName.textContent = card.dataset.nickname || "";
         }
 		
-        if (detailAuthorInfo) {
-            detailAuthorInfo.textContent = card.dataset.authorInfo || "";
-        }
+		if (detailAuthorInfo) {
+		    detailAuthorInfo.textContent =
+		        (card.dataset.major || "") + " · " +
+		        (card.dataset.authorInfo || "");
+		}
 		
-        if (avatarImage && avatarFallback) {
+		if (avatarImage) {
+			const profile = (card.dataset.profile || "").trim();
+			console.log("프로필 이미지 경로:", profile);
 
-            avatarFallback.textContent = card.dataset.avatar || "룸";
-
-            avatarImage.hidden = false;
-            avatarFallback.hidden = true;
-
-            avatarImage.onerror = function () {
-                avatarImage.hidden = true;
-                avatarFallback.hidden = false;
-            };
-        }
+		    if (profile && profile !== "null") {
+		        avatarImage.src = profile;
+		        avatarImage.hidden = false;
+		    } else {
+		        avatarImage.hidden = true;
+		        avatarImage.removeAttribute("src");
+		    }
+		}
 		
-        if (detailSmoking) {
-            detailSmoking.textContent =
-                card.dataset.smoking || "미입력";
-        }
-		
-        const habits = (card.dataset.habits || "")
-            .split(/\s+/)
-            .filter(Boolean);
+		if (detailRoomType) {
+		    detailRoomType.textContent = "기숙사" + card.dataset.room || "";
+		}
 
-        if (detailSleep) {
-            detailSleep.textContent =
-                habits.includes("아침형") ? "아침형 (6~7시 기상)" :
-                habits.includes("저녁형") ? "저녁형" :
-                "미입력";
-        }
+		if (detailCapacity) {
+		    detailCapacity.textContent = (card.dataset.capacity || "0") + "명";
+		}
+		
+		if (detailSmoking) {
+		    if (card.dataset.kwSmoking === "N") {
+		        detailSmoking.textContent = "비흡연자";
+		    } else if (card.dataset.kwSmoking === "Y") {
+		        detailSmoking.textContent = "흡연 선호";
+		    } else {
+		        detailSmoking.textContent = "미입력";
+		    }
+		}
+		
+		if (detailSleep) {
+		    if (card.dataset.kwSleeptime === "M") {
+		        detailSleep.textContent = "아침형";
+		    } else if (card.dataset.kwSleeptime === "E") {
+		        detailSleep.textContent = "저녁형";
+		    } else {
+		        detailSleep.textContent = "미입력";
+		    }
+		}
 		
         const description = card.querySelector(".postDescription");
 
@@ -83,26 +97,31 @@ document.addEventListener("DOMContentLoaded", function () {
                     : defaultDescription;
         }
 		
-        if (tagContainer) {
-            tagContainer.replaceChildren();
+		if (tagContainer) {
+		    tagContainer.replaceChildren();
 
-            const tags = card.querySelectorAll(".postTags span");
+		    const tags = [];
 
-            if (tags.length > 0) {
-                tags.forEach(function (tag) {
-                    const span = document.createElement("span");
-                    span.textContent = tag.textContent;
-                    tagContainer.appendChild(span);
-                });
-            } else {
-                ["#아침형", "#비흡연", "#깔끔", "#조용한 편"]
-                    .forEach(function (tagText) {
-                        const span = document.createElement("span");
-                        span.textContent = tagText;
-                        tagContainer.appendChild(span);
-                    });
-            }
-        }
+		    if (card.dataset.kwSensitivity === "Q") {
+		        tags.push("조용한 편");
+		    } else if (card.dataset.kwSensitivity === "S") {
+		        tags.push("사교적인 편");
+		    }
+
+		    if (card.dataset.kwAircon === "Y") {
+		        tags.push("에어컨 빵빵");
+		    }
+
+		    if (card.dataset.kwClean === "Y") {
+		        tags.push("위생청결 철저");
+		    }
+
+		    tags.forEach(function (tag) {
+		        const span = document.createElement("span");
+		        span.textContent = "#" + tag;
+		        tagContainer.appendChild(span);
+		    });
+		}
 		
         overlay.dataset.postId = card.dataset.id || "";
 		
