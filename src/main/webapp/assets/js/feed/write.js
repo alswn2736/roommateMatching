@@ -79,20 +79,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (roomType) roomType.checked = true;
 
-        const habits = {
-            "아침형": card.dataset.kwSleeptime === "M",
-            "저녁형": card.dataset.kwSleeptime === "E",
-            "비흡연자": card.dataset.kwSmoking === "N",
-            "흡연 가능": card.dataset.kwSmoking === "Y",
-            "조용한 편": card.dataset.kwSensitivity === "Q",
-            "사교적": card.dataset.kwSensitivity === "S",
-            "에어컨 빵빵": card.dataset.kwAircon === "Y",
-            "위생청결 철저": card.dataset.kwClean === "Y"
-        };
+		// 수면 패턴
+		form.querySelectorAll('input[name="sleepTime"]').forEach(function (input) {
+		    input.checked =
+		        (input.value === "아침형" && card.dataset.kwSleeptime === "M") ||
+		        (input.value === "저녁형" && card.dataset.kwSleeptime === "E");
+		});
 
-        form.querySelectorAll('input[name="habits"]').forEach(function (input) {
-            input.checked = habits[input.value] || false;
-        });
+		// 흡연 여부
+		form.querySelectorAll('input[name="smoking"]').forEach(function (input) {
+		    input.checked =
+		        (input.value === "비흡연자" && card.dataset.kwSmoking === "N") ||
+		        (input.value === "흡연 선호" && card.dataset.kwSmoking === "Y");
+		});
+
+		// 성향
+		form.querySelectorAll('input[name="sensitivity"]').forEach(function (input) {
+		    input.checked =
+		        (input.value === "조용한 편" && card.dataset.kwSensitivity === "Q") ||
+		        (input.value === "사교적인 편" && card.dataset.kwSensitivity === "S");
+		});
+
+		// 기타 습관
+		form.querySelectorAll('input[name="habits"]').forEach(function (input) {
+		    if (input.value === "에어컨 빵빵") {
+		        input.checked = card.dataset.kwAircon === "Y";
+		    } else if (input.value === "위생청결 철저") {
+		        input.checked = card.dataset.kwClean === "Y";
+		    }
+		});
 
         if (descriptionInput) {
             descriptionInput.value = card.dataset.content || "";

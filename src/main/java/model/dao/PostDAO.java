@@ -19,7 +19,8 @@ public class PostDAO {
             "p.postid, p.writerid, p.title, p.capacity, p.acceptedcount, " +
             "p.roomtype, p.kwsmoking, p.kwsleeptime, p.kwsensitivity, " +
             "p.kwaircon, p.kwclean, p.status, p.content, p.createat, " +
-            "u.nickname, u.profileimg, u.studentid, u.major";
+            "u.nickname, u.profileimg, u.studentid, u.major, " + 
+            "u.studentidpublic, u.majorpublic";
     
     // 새 모집글 번호 (현재 최대값 + 1)
     private int nextPostId(Connection conn) throws SQLException {
@@ -53,6 +54,8 @@ public class PostDAO {
         post.setProfileImg(rs.getString("profileimg"));
         post.setStudentId(rs.getString("studentid"));
         post.setMajor(rs.getString("major"));
+        post.setStudentIdPublic("Y".equals(rs.getString("studentidpublic")));
+        post.setMajorPublic("Y".equals(rs.getString("majorpublic")));
         
         return post;
     }

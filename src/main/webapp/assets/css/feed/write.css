@@ -207,7 +207,9 @@
 .writeModalRightActions {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
+    margin-left: auto;
 }
 
 .writeDeleteButton {

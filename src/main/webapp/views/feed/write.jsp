@@ -50,46 +50,58 @@
                 </span>
 
                 <div class="habitTags">
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="아침형" ${post.kwSleepTime == 'M' ? 'checked' : ''}>
-					    <span># 아침형(얼리버드)</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="저녁형" ${post.kwSleepTime == 'E' ? 'checked' : ''}>
-					    <span># 저녁형(올빼미)</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="비흡연자" ${post.kwSmoking == 'N' ? 'checked' : ''}>
-					    <span># 비흡연자</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="흡연 가능" ${post.kwSmoking == 'Y' ? 'checked' : ''}>
-					    <span># 흡연 가능</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="조용한 편" ${post.kwSensitivity == 'Q' ? 'checked' : ''}>
-					    <span># 조용한 편</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="사교적" ${post.kwSensitivity == 'S' ? 'checked' : ''}>
-					    <span># 사교적</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="에어컨 빵빵" ${post.kwAirCon == 'Y' ? 'checked' : ''}>
-					    <span># 에어컨 빵빵</span>
-					</label>
-					
-					<label class="habitTag">
-					    <input type="checkbox" name="habits" value="위생청결 철저" ${post.kwClean == 'Y' ? 'checked' : ''}>
-					    <span># 위생청결 철저</span>
-					</label>
-                </div>
+				    <!-- 수면 패턴 -->
+				    <label class="habitTag">
+				        <input type="radio" name="sleepTime" value="아침형"
+				               ${post.kwSleepTime == 'M' ? 'checked' : ''}>
+				        <span># 아침형(얼리버드)</span>
+				    </label>
+				
+				    <label class="habitTag">
+				        <input type="radio" name="sleepTime" value="저녁형"
+				               ${post.kwSleepTime == 'E' ? 'checked' : ''}>
+				        <span># 저녁형(올빼미)</span>
+				    </label>
+				
+				    <!-- 흡연 여부 -->
+				    <label class="habitTag">
+				        <input type="radio" name="smoking" value="비흡연자"
+				               ${post.kwSmoking == 'N' ? 'checked' : ''}>
+				        <span># 비흡연자</span>
+				    </label>
+				
+				    <label class="habitTag">
+				        <input type="radio" name="smoking" value="흡연 선호"
+				               ${post.kwSmoking == 'Y' ? 'checked' : ''}>
+				        <span># 흡연 선호</span>
+				    </label>
+				
+				    <!-- 성향 -->
+				    <label class="habitTag">
+				        <input type="radio" name="sensitivity" value="조용한 편"
+				               ${post.kwSensitivity == 'Q' ? 'checked' : ''}>
+				        <span># 조용한 편</span>
+				    </label>
+				
+				    <label class="habitTag">
+				        <input type="radio" name="sensitivity" value="사교적인 편"
+				               ${post.kwSensitivity == 'S' ? 'checked' : ''}>
+				        <span># 사교적인 편</span>
+				    </label>
+				
+				    <!-- 기타 습관 -->
+				    <label class="habitTag">
+				        <input type="checkbox" name="habits" value="에어컨 빵빵"
+				               ${post.kwAirCon == 'Y' ? 'checked' : ''}>
+				        <span># 에어컨 빵빵</span>
+				    </label>
+				
+				    <label class="habitTag">
+				        <input type="checkbox" name="habits" value="위생청결 철저"
+				               ${post.kwClean == 'Y' ? 'checked' : ''}>
+				        <span># 위생청결 철저</span>
+				    </label>
+				</div>
             </div>
 
             

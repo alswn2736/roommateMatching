@@ -19,7 +19,9 @@ public class PostDTO {
     private String nickname;
     private String profileImg;
     private String studentId;
+    private boolean studentIdPublic;
     private String major;
+    private boolean majorPublic;
 
     public PostDTO() {}
     
@@ -96,5 +98,13 @@ public class PostDTO {
 
     public String getMajor() { return major; }
     public void setMajor(String major) { this.major = major; }
+
+    public boolean isStudentIdPublic() { return studentIdPublic; }
+    public void setStudentIdPublic(boolean studentIdPublic) { this.studentIdPublic = studentIdPublic; }
+
+    public boolean isMajorPublic() { return majorPublic; }
+    public void setMajorPublic(boolean majorPublic) { this.majorPublic = majorPublic; }
+    
+    
     
 }
