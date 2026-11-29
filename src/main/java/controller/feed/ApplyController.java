@@ -5,14 +5,19 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import controller.Controller;
-import model.dao.ApplyManager;
 import model.dto.ApplyDTO;
+import model.service.feed.ApplyManager;
 import util.SessionUtil;
 
 public class ApplyController implements Controller {
 
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        // 로그인 여부 확인
+        if (!SessionUtil.isLogin(request)) {
+            return "redirect:/app/login";
+        }
+        
         request.setCharacterEncoding("UTF-8");
         
         if (request.getMethod().equalsIgnoreCase("POST")) {

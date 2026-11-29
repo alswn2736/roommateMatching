@@ -8,7 +8,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import util.SessionUtil;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,12 +33,6 @@ public class DispatcherServlet extends HttpServlet {
 
         if (request.getPathInfo() != null) {
             servletPath += request.getPathInfo();
-        }
-        
-        // 피드 관련 요청은 로그인 필요
-        if (servletPath.startsWith("/app/feed") && !SessionUtil.isLogin(request)) {
-            response.sendRedirect(contextPath + "/app/login");
-            return;
         }
         
         // URL 중 servletPath에 대응되는 controller를 구함

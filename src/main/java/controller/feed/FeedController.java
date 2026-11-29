@@ -6,13 +6,18 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import controller.Controller;
-import model.dao.PostManager;
 import model.dto.PostDTO;
+import model.service.feed.PostManager;
+import util.SessionUtil;
 
 public class FeedController implements Controller {
     
     @Override
     public String execute(HttpServletRequest request, HttpServletResponse response) throws Exception {
+        // 로그인 여부 확인
+        if (!SessionUtil.isLogin(request)) {
+            return "redirect:/app/login";
+        }
         
         PostManager manager = PostManager.getInstance();
         

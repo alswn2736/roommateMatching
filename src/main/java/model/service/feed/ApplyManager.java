@@ -1,8 +1,10 @@
 
-package model.dao;
+package model.service.feed;
 
 import java.sql.Connection;
 
+import model.dao.ApplyDAO;
+import model.dao.PostDAO;
 import model.dto.ApplyDTO;
 import model.dto.PostDTO;
 import util.feed.JDBCUtil;
