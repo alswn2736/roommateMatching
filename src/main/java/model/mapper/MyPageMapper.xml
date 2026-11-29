@@ -53,6 +53,14 @@
         UPDATE post SET acceptedcount = NVL(acceptedcount, 0) + 1 WHERE postid = #{postId}
     </update>
 
+    <!-- 수락·거절·채팅 권한 확인용: 작성자, 정원, 수락 인원, 상태만 필요하다.
+         feed 쪽 PostDAO.getPost() 가 조회 컬럼을 늘려도 이 기능은 영향을 받지 않는다. -->
+    <select id="selectPostBasic" parameterType="int" resultType="model.dto.PostDTO">
+        SELECT postid, writerid, capacity, acceptedcount, status
+        FROM post
+        WHERE postid = #{postId}
+    </select>
+
     <select id="lockPost" resultType="int">
         SELECT postid FROM post WHERE postid = #{postId} FOR UPDATE
     </select>
