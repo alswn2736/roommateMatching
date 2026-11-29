@@ -15,22 +15,20 @@
                 </button>
             </div>
 
-            <h2 id="detailTitle">아침형 룸메 구해요, 비흡연만요</h2>
+            <h2 id="detailTitle"></h2>
 
         </div>
         
         <div class="detailAuthor">
 		    <div class="detailAvatar" id="detailAvatar">
-		        <img
-		            id="detailAvatarImage"
-		            src="${pageContext.request.contextPath}/assets/image/feed/profile.jpg"
-		            alt="프로필 사진">
-		        <span id="detailAvatarFallback" hidden>룸</span>
-		    </div>
+			    <img
+			        id="detailAvatarImage"
+			        alt="프로필 이미지" hidden>
+			</div>
 		
 		    <div>
-		        <strong id="detailAuthorName">닉네임</strong>
-		        <p id="detailAuthorInfo">컴퓨터학과 · 26학번</p>
+		        <strong id="detailAuthorName"></strong>
+		        <p id="detailAuthorInfo"></p>
 		    </div>
 		</div>
         
@@ -50,22 +48,17 @@
 
             <div class="detailFact">
                 <span>흡연 여부</span>
-                <strong id="detailSmoking">비흡연</strong>
+                <strong id="detailSmoking">미입력</strong>
             </div>
 
             <div class="detailFact">
                 <span>수면 패턴</span>
-                <strong id="detailSleep">아침형 (6~7시 기상)</strong>
+                <strong id="detailSleep">미입력</strong>
             </div>
 
         </div>
         
-        <div class="detailTags" id="detailTags">
-            <span>#아침형</span>
-            <span>#비흡연</span>
-            <span>#깔끔</span>
-            <span>#조용한 편</span>
-        </div>
+        <div class="detailTags" id="detailTags"></div>
         
         <p class="detailDescription" id="detailDescription">
             새 학기를 함께할 조용하고 깔끔한 룸메이트를 찾고 있습니다. 아침형 생활 패턴을 가지신 분과 좋은 메이트가 되고 싶어요! 시험 기간에도 서로 조용하며 배려할 줄 아는 분이면 좋겠습니다. 편하게 연락주세요!
