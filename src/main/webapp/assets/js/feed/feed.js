@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
 		    return;
 		}
 		
-		// 클릭한 요소에서 가장 가까운 게시글 카드 찾기
+		// 클릭한 요소 게시글 카드 찾기
         const card = event.target.closest(".postCard");
 		
         if (!card) {
