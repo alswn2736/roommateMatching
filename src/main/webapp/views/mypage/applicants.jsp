@@ -1,6 +1,5 @@
 <%@ page contentType="text/html; charset=utf-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%-- JSP 를 직접 열면(데이터 없음) 컨트롤러를 거치도록 이동 --%>
 <c:if test="${empty me}"><c:redirect url="/mypage/applicants" /></c:if>
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 

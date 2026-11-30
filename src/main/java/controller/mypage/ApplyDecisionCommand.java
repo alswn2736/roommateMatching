@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.service.MyPageException;
 
-/** POST /mypage/applicants/accept , /mypage/applicants/reject (applyId) → JSON */
 public class ApplyDecisionCommand extends MyPageCommand {
 
     private final boolean accept;

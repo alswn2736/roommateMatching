@@ -5,21 +5,17 @@ import jakarta.servlet.http.HttpSession;
 import model.domain.User;
 import model.dto.UserDTO;
 
-/**
- * 로그인 세션 관련 공통 처리.
- *
- * auth 의 LoginServlet 이 로그인 성공 시
- *   session.setAttribute("loginMember", user);   // model.domain.User
- * 로 저장한다. 마이페이지는 여기서 학번만 꺼내서 DB 에서 최신 정보를 다시 조회한다.
- */
+// 로그인 세션 관련 공통 처리.
+// auth 의 LoginServlet 이 로그인 성공 시
+// session.setAttribute("loginMember", user); 로 저장
 public class SessionUtil {
 
-    /** auth(LoginServlet)와 같은 세션 키 */
+    // LoginServlet 세션 키
     public static final String LOGIN_USER = "loginMember";
 
     private SessionUtil() {}
 
-    /** 로그인한 사용자의 학번. 로그인 안 되어 있으면 null */
+    // 로그인한 사용자의 학번
     public static Integer getLoginStudentId(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {

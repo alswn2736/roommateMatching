@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.service.MyPageException;
 
-/** POST /mypage/profile/visibility (field=namePublic|studentIdPublic|majorPublic, value=Y|N) → JSON */
+// 공개범위 설정
 public class VisibilityCommand extends MyPageCommand {
 
     @Override
@@ -19,7 +19,7 @@ public class VisibilityCommand extends MyPageCommand {
         } catch (MyPageException e) {
             return json(response, false, e.getMessage());
         }
-        refreshLoginUser(request); // 세션의 공개 여부 값도 최신으로
+        refreshLoginUser(request); // 세션 공개 여부 값 최신으로
         Map<String, Object> extra = new HashMap<String, Object>();
         extra.put("field", field);
         extra.put("value", open ? "Y" : "N");

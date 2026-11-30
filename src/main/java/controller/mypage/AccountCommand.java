@@ -3,7 +3,6 @@ package controller.mypage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/** GET /mypage/account : 계정 설정 화면 */
 public class AccountCommand extends MyPageCommand {
 
     @Override

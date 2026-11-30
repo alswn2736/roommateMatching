@@ -10,26 +10,23 @@ import model.dto.ApplicantDTO;
 import model.dto.AppliedDTO;
 import model.dto.ProfileView;
 
-/** 마이페이지 전용 MyBatis 매퍼 (SQL 은 MyPageMapper.xml) */
 public interface MyPageMapper {
 
-    // ===== 프로필 =====
+    // 프로필
     int updateVisibility(@Param("studentId") int studentId,
                          @Param("field") String field,
                          @Param("value") String value);
 
-    // ===== 계정 =====
+    // 계정
     int updatePassword(@Param("studentId") int studentId, @Param("password") String password);
 
-    // ===== 신청자 관리 =====
+    // 신청자
     List<PostDTO> selectPostsByWriter(int writerId);
 
     List<ApplicantDTO> selectApplicantsByPost(int postId);
 
-    /** 내가 신청한 모집글 목록 (신청자 입장) */
     List<AppliedDTO> selectMyApplications(int applicantId);
 
-    /** 수락·거절·채팅 권한 확인에 필요한 컬럼만 조회 (feed 의 PostDAO 변경에 영향받지 않도록) */
     PostDTO selectPostBasic(int postId);
 
     Integer lockPost(int postId);
@@ -44,7 +41,7 @@ public interface MyPageMapper {
 
     int nextGroupId();
 
-    // ===== 매칭 정보 =====
+    // 매칭 정보
     List<GroupDTO> selectGroupsByStudent(int studentId);
 
     List<ProfileView> selectMembersByGroup(int groupId);
@@ -55,7 +52,7 @@ public interface MyPageMapper {
 
     int nextLeaveId();
 
-    // ===== 회원 탈퇴 (순서대로 실행) =====
+    //회원 탈퇴
     int deleteChatsOfUser(int studentId);
 
     int deleteAppliesOfUser(int studentId);

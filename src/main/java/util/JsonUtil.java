@@ -7,10 +7,7 @@ import java.util.Map;
 
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- * 외부 라이브러리 없이 간단한 JSON 응답을 만들기 위한 유틸.
- * 지원 타입: null, String, Number, Boolean, Map, Collection
- */
+
 public class JsonUtil {
 
     private JsonUtil() {}

@@ -17,7 +17,6 @@ import model.service.UserNotFoundException;
 import util.JsonUtil;
 import util.SessionUtil;
 
-/** 마이페이지 Command 공통 기능 */
 public abstract class MyPageCommand implements Command {
 
     protected static final String FLASH = "mypageFlash";
@@ -25,15 +24,12 @@ public abstract class MyPageCommand implements Command {
 
     protected final MyPageService service = MyPageService.getInstance();
 
-    /** FrontController 에서 로그인 검사를 하므로 여기서는 항상 값이 있다 */
+    // FrontController 에서 진행한 로그인 검사 값
     protected int loginId(HttpServletRequest request) {
         return SessionUtil.getLoginStudentId(request);
     }
 
-    /**
-     * 사이드바 등 모든 마이페이지 화면에서 쓰는 로그인 사용자 정보를 request 의 "me" 로 저장.
-     * 세션은 있는데 DB 에 사용자가 없으면(탈퇴 등) null 반환 → 호출한 쪽에서 로그인 화면으로 보낸다.
-     */
+    // 로그인한 내 정보 = request에서 me로 저장
     protected ProfileView loadMe(HttpServletRequest request) throws SQLException {
         try {
             ProfileView me = service.getMe(loginId(request));
@@ -45,11 +41,7 @@ public abstract class MyPageCommand implements Command {
         }
     }
 
-    /**
-     * 프로필이 바뀐 뒤 세션의 로그인 정보(loginMember)를 DB 최신값으로 교체한다.
-     * auth 의 User 객체는 값을 바꿀 수 없어서 새로 만들어 넣는다.
-     * → 공통 헤더(feed, group 화면 포함)의 사진·닉네임이 다시 로그인하지 않아도 바로 바뀐다.
-     */
+    // 공개범위 바뀐 정보들을 다시 DB에 저장 및 view에 반영
     protected void refreshLoginUser(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
         if (session == null) {
@@ -61,7 +53,6 @@ public abstract class MyPageCommand implements Command {
                 session.setAttribute(SessionUtil.LOGIN_USER, new User(dto));
             }
         } catch (SQLException e) {
-            // 세션 갱신 실패는 화면 동작에 치명적이지 않으므로 기록만 남긴다
             e.printStackTrace();
         }
     }
@@ -84,7 +75,8 @@ public abstract class MyPageCommand implements Command {
             }
         }
     }
-
+    
+    // parameter 비어있으면 디폴트값
     protected int intParam(HttpServletRequest request, String name, int defaultValue) {
         String v = request.getParameter(name);
         if (v == null) return defaultValue;
