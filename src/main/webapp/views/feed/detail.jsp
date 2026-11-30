@@ -1,0 +1,69 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" %>
+
+<div class="modalOverlay" id="detailModalOverlay" hidden>
+    <section class="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="detailHeading">
+
+            <div class="detailTop">
+                <span class="roomBadge" id="detailRoomType">기숙사 2인실</span>
+
+                <button type="button" id="closeDetailModal" class="detailCloseButton" aria-label="닫기">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16.668" height="16.668" viewBox="0 0 19 19" fill="none">
+	                    <path d="M11.8342 6.8338L9.334 9.334M9.334 9.334L6.8338 11.8342M9.334 9.334L6.8338 6.8338M9.334 9.334L11.8342 11.8342M17.668 9.334C17.668 13.9367 13.9367 17.668 9.334 17.668C4.73126 17.668 1 13.9367 1 9.334C1 4.73126 4.73126 1 9.334 1C13.9367 1 17.668 4.73126 17.668 9.334Z" stroke-width="2" stroke-linecap="round" stroke="#7C6F72"/>
+	                </svg>
+                </button>
+            </div>
+
+            <h2 id="detailTitle"></h2>
+
+        </div>
+        
+        <div class="detailAuthor">
+		    <div class="detailAvatar" id="detailAvatar">
+			    <img
+			        id="detailAvatarImage"
+			        alt="프로필 이미지" hidden>
+			</div>
+		
+		    <div>
+		        <strong id="detailAuthorName"></strong>
+		        <p id="detailAuthorInfo"></p>
+		    </div>
+		</div>
+        
+        <hr>
+        
+        <div class="detailFacts">
+
+            <div class="detailFact">
+			    <span>모집 인원</span>
+			    <strong id="detailCapacity">0명</strong>
+			</div>
+
+            <div class="detailFact">
+                <span>희망 기간</span>
+                <strong>1학기</strong>
+            </div>
+
+            <div class="detailFact">
+                <span>흡연 여부</span>
+                <strong id="detailSmoking">미입력</strong>
+            </div>
+
+            <div class="detailFact">
+                <span>수면 패턴</span>
+                <strong id="detailSleep">미입력</strong>
+            </div>
+
+        </div>
+        
+        <div class="detailTags" id="detailTags"></div>
+        
+        <p class="detailDescription" id="detailDescription"></p>
+        
+        <button type="button" class="btn detailApplyButton" id="openApplyModal">
+		    신청하기
+		</button>
+    </section>
+</div>
