@@ -28,12 +28,6 @@ import model.mapper.MyPageMapper;
 import model.util.auth.PasswordUtil;
 import util.MyBatisUtil;
 
-/**
- * 마이페이지 비즈니스 로직.
- *  - 단순 조회/수정 : 기존 JDBC DAO (UserDAO, ApplyDAO, ChatDAO, PostDAO, GroupDAO ...)
- *  - 조인 조회, 동적 SQL : MyBatis (MyPageMapper.xml)
- * 하나의 SqlSession 이 가진 Connection 을 JDBC DAO 에도 넘겨서 같은 트랜잭션으로 처리한다.
- */
 public class MyPageService {
 
     private static final MyPageService instance = new MyPageService();
@@ -72,7 +66,7 @@ public class MyPageService {
     // 공통
     // ============================================================
 
-    /** 로그인 사용자 정보 (비밀번호 제외) */
+    // 현재 존재하는 로그인 정보
     public ProfileView getMe(int studentId) throws SQLException, UserNotFoundException {
         try (SqlSession session = openSession()) {
             UserDTO user = new UserDAO(session.getConnection()).selectById(studentId);
@@ -83,7 +77,7 @@ public class MyPageService {
         }
     }
 
-    /** DB 의 최신 사용자 정보 (세션의 로그인 정보를 갱신할 때 사용). 없으면 null */
+    // 정보 변경시 기존 정보 찾아서 새로운 정보 return
     public UserDTO findUser(int studentId) throws SQLException {
         try (SqlSession session = openSession()) {
             return new UserDAO(session.getConnection()).selectById(studentId);
@@ -132,13 +126,11 @@ public class MyPageService {
             throw new MyPageException("비밀번호 확인이 일치하지 않습니다.");
         }
         try (SqlSession session = openSession()) {
-            // 로그인(auth)과 같은 방식으로 해시해서 저장해야 다음 로그인 때 비밀번호가 일치한다
             session.getMapper(MyPageMapper.class).updatePassword(studentId, PasswordUtil.hash(newPw));
             session.commit();
         }
     }
 
-    /** 회원 탈퇴: 관련 데이터를 FK 순서대로 정리한 뒤 users 삭제 (하나의 트랜잭션) */
     public void withdraw(int studentId) throws MyPageException {
         try (SqlSession session = openSession()) {
             MyPageMapper m = session.getMapper(MyPageMapper.class);
@@ -184,18 +176,12 @@ public class MyPageService {
         return result;
     }
 
-    /** 내가 신청한 모집글 목록 (신청자 입장에서 상태 확인·채팅용) */
     public List<AppliedDTO> getMyApplications(int applicantId) {
         try (SqlSession session = openSession()) {
             return session.getMapper(MyPageMapper.class).selectMyApplications(applicantId);
         }
     }
 
-    /**
-     * 신청 수락. 정원이 다 차면 모집글을 마감하고, 남은 대기 신청은 거절 처리하고,
-     * 작성자 + 수락된 신청자로 룸메이트 그룹을 만든다.
-     * @return 그룹이 생성되었으면 true
-     */
     public boolean acceptApply(int me, int applyId) throws SQLException, MyPageException {
         try (SqlSession session = openSession()) {
             Connection conn = session.getConnection();
@@ -242,7 +228,7 @@ public class MyPageService {
             semester = 1;
         } else {
             semester = 2;
-            if (month <= 2) year -= 1; // 1~2월은 전년도 2학기(겨울)로 본다
+            if (month <= 2) year -= 1; // 1~2월은 전년도 2학기 취급
         }
 
         new GroupService(getFactory()).createGroup(conn, post.getPostId(), year, semester);
@@ -277,7 +263,7 @@ public class MyPageService {
     // 문의 채팅 (신청 1건 = 채팅방 1개)
     // ============================================================
 
-    /** 모집글 작성자 또는 신청자 본인만 채팅에 접근할 수 있다 */
+    // 본인 채팅에 접근하는지
     private ApplyDTO checkChatAccess(SqlSession session, int me, int applyId) throws SQLException, MyPageException {
         ApplyDTO apply = applyDAO.selectOne(session.getConnection(), applyId);
         if (apply == null) {

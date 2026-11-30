@@ -3,7 +3,7 @@ package controller.mypage;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/** GET /mypage/profile : 프로필 관리 화면 */
+// GET /mypage/profile : 프로필 관리 화면 
 public class ProfileCommand extends MyPageCommand {
 
     @Override

@@ -14,15 +14,7 @@ import util.JsonUtil;
 import util.SessionUtil;
 import util.GroupCsrf;
 
-/**
- * 모든 요청을 받아 RequestMapping 에서 Command 를 찾아 실행하고,
- * Command 가 돌려준 값에 따라 forward / redirect 한다.
- *
- * Command 반환값 규칙
- *   "/views/xxx.jsp"     → forward
- *   "redirect:/mypage/x" → 컨텍스트 경로를 붙여 redirect
- *   null                 → Command 가 응답(JSON 등)을 직접 작성함
- */
+
 @WebServlet(name = "FrontController", urlPatterns = { "/mypage", "/mypage/*" }, loadOnStartup = 1)
 @MultipartConfig(fileSizeThreshold = 1024 * 1024,       // 1MB 넘으면 임시파일로
                  maxFileSize = 5 * 1024 * 1024,          // 파일 1개 5MB
@@ -56,7 +48,7 @@ public class FrontController extends HttpServlet {
             return;
         }
 
-        // 마이페이지는 전부 로그인 필요
+        // 마이페이지 접속 시 로그인 세션 확인(AI 사용)
         if (uri.startsWith("/mypage") && !SessionUtil.isLogin(request)) {
             if (isAjax(request)) {
                 Map<String, Object> body = new HashMap<String, Object>();

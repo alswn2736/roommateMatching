@@ -12,11 +12,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 import model.service.MyPageException;
 
-/**
- * POST /mypage/profile/image (multipart, 파일 파라미터명 profileImg)
- * JPG/PNG, 5MB 이하만 허용. 파일은 {사용자 홈}/roommate-uploads/profile/ 에 저장하고
- * DB 에는 "/app/profile-image?file=UUID.jpg" 형식의 주소만 저장 (auth 최초 프로필 설정과 동일).
- */
 public class ProfileImgCommand extends MyPageCommand {
 
     static final String IMAGE_URL = "/app/profile-image?file=";
@@ -42,7 +37,7 @@ public class ProfileImgCommand extends MyPageCommand {
             String ext = validate(part);
             String saved = save(part, ext);
             service.updateProfileImg(me, saved);
-            refreshLoginUser(request); // 헤더 사진도 바로 바뀌도록 세션 갱신
+            refreshLoginUser(request); // 헤더 사진 세션 갱신
             setFlash(request, "success", "프로필 사진이 변경되었습니다.");
         } catch (MyPageException e) {
             setFlash(request, "error", e.getMessage());
@@ -50,7 +45,6 @@ public class ProfileImgCommand extends MyPageCommand {
         return BACK;
     }
 
-    /** 확장자/Content-Type/파일 시그니처를 모두 확인하고 저장할 확장자를 돌려준다 */
     private String validate(Part part) throws MyPageException, IOException {
         if (part == null || part.getSize() == 0) {
             throw new MyPageException("업로드할 사진을 선택해주세요.");
@@ -81,10 +75,7 @@ public class ProfileImgCommand extends MyPageCommand {
         return ext;
     }
 
-    /**
-     * 최초 프로필 설정(auth OnboardingServlet)과 같은 폴더·같은 주소 형식으로 저장한다.
-     * 이미지는 /app/profile-image?file=... 로 보여지며, 서버를 재배포해도 지워지지 않는다.
-     */
+    
     private String save(Part part, String ext) throws MyPageException, IOException {
         Path dir = Path.of(System.getProperty("user.home"), "roommate-uploads", "profile");
         try {
@@ -93,7 +84,6 @@ public class ProfileImgCommand extends MyPageCommand {
             throw new MyPageException("서버에 업로드 폴더를 만들 수 없습니다.");
         }
 
-        // 파일명은 서버에서 생성 (사용자가 보낸 이름은 사용하지 않음). 형식: UUID.jpg / UUID.png
         String fileName = UUID.randomUUID() + ext;
         Path target = dir.resolve(fileName);
         try (InputStream in = part.getInputStream()) {

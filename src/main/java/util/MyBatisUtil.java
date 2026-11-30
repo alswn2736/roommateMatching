@@ -29,7 +29,7 @@ public class MyBatisUtil {
             factory = new SqlSessionFactoryBuilder().build(in, props);
         } catch (IOException e) {
             throw new ExceptionInInitializerError(
-                    CONFIG + " 파일을 찾을 수 없습니다. (target/classes 에 xml 이 복사되었는지 확인하세요) " + e.getMessage());
+                    CONFIG + " 파일을 찾을 수 없습니다. " + e.getMessage());
         }
     }
 
@@ -39,7 +39,7 @@ public class MyBatisUtil {
         return factory;
     }
 
-    // autoCommit = false. 끝나면 commit()/rollback() 후 close() (try-with-resources 권장)
+    // autoCommit = false. 끝나면 commit()/rollback() 후 close()
     public static SqlSession openSession() {
         return factory.openSession(false);
     }

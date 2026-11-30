@@ -1,12 +1,7 @@
 <%@ page contentType="text/html; charset=utf-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<%--
-  공통 헤더. <%@ include %>(마이페이지)와 <jsp:include>(feed, group) 양쪽에서 쓰이므로
-  변수 이름은 다른 페이지와 겹치지 않게 hdr 로 시작한다.
-  - 마이페이지 화면: Command 가 request 에 담은 최신 정보(me) 사용
-  - 그 외 화면: 로그인 세션(loginMember, model.domain.User) 사용
---%>
+
 <c:set var="hdrCtx" value="${pageContext.request.contextPath}" />
 <c:set var="hdrUser" value="${not empty requestScope.me ? requestScope.me : sessionScope.loginMember}" />
 <c:choose>

@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import model.service.MyPageException;
 import util.SessionUtil;
 
-/** POST /mypage/account/withdraw (confirmation=탈퇴합니다) */
 public class WithdrawCommand extends MyPageCommand {
 
     static final String CONFIRM_TEXT = "탈퇴합니다";

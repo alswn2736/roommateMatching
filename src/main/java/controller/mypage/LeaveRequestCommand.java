@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.service.MyPageException;
 
-/** POST /mypage/matched/leave (groupId, reason) → JSON */
 public class LeaveRequestCommand extends MyPageCommand {
 
     @Override
