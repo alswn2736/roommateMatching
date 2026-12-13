@@ -179,12 +179,14 @@ class GroupServiceTest {
     @Test void detailSeparatesLeaveHistoryAndCurrentResponsesByGroup() throws Exception {
         assertTrue(db.service.getDetail(100, 3).getConsents().isEmpty());
         int oldRequest = db.service.requestLeave(100, 1, "첫 요청");
+        assertEquals(1, oldRequest);
         db.service.answerLeave(100, 2, oldRequest, "N");
         int currentRequest = db.service.requestLeave(100, 1, "다시 요청");
         db.service.answerLeave(100, 2, currentRequest, "Y");
         db.execute("INSERT INTO leavegroup VALUES(900,100,1,'과거 요청','REJECTED')");
         db.execute("INSERT INTO group_member VALUES(200,1)");
         int otherGroupRequest = db.service.requestLeave(200, 4, "다른 그룹");
+        assertEquals(901, otherGroupRequest);
 
         GroupPage page = db.service.getDetail(100, 3);
 
