@@ -11,10 +11,6 @@ CREATE TABLE settlement(month VARCHAR(10),groupid INTEGER REFERENCES groups(grou
 CREATE TABLE settlementlist(listid INTEGER PRIMARY KEY,groupid INTEGER,month VARCHAR(10),itemname VARCHAR(50),payerid INTEGER REFERENCES users(studentid),listprice NUMBER(38,0) NOT NULL CHECK(listprice>0),FOREIGN KEY(month,groupid) REFERENCES settlement(month,groupid));
 CREATE TABLE leavegroup(leaveid INTEGER PRIMARY KEY,groupid INTEGER REFERENCES groups(groupid),requesterid INTEGER REFERENCES users(studentid),reason VARCHAR(300),status VARCHAR(30) CHECK(status IN('PENDING','APPROVED','REJECTED')),UNIQUE(leaveid,groupid));
 CREATE TABLE leaveconsent(leaveid INTEGER,groupid INTEGER,memberid INTEGER,agreed CHAR(1) CHECK(agreed IN('Y','N')),PRIMARY KEY(leaveid,groupid,memberid),FOREIGN KEY(leaveid,groupid) REFERENCES leavegroup(leaveid,groupid),FOREIGN KEY(groupid,memberid) REFERENCES group_member(groupid,studentid));
-CREATE SEQUENCE RM_ROLE_SEQ START WITH 1001;
-CREATE SEQUENCE RM_RULE_SEQ START WITH 1001;
-CREATE SEQUENCE RM_SETTLEMENT_ITEM_SEQ START WITH 1001;
-CREATE SEQUENCE RM_LEAVE_SEQ START WITH 1001;
 INSERT INTO users VALUES(1,'첫째');
 INSERT INTO users VALUES(2,'둘째');
 INSERT INTO users VALUES(3,'셋째');
