@@ -222,9 +222,8 @@ public class GroupService {
             if (members.size()<2) {
                 throw new GroupException(409,"마지막 구성원의 퇴실은 관리자에게 문의해 주세요.");
             }
-            int leaveId = query.nextLeaveId();
             Connection conn = tx.getSession().getConnection();
-            requireOneRow(new LeaveGroupDAO().insert(conn, new LeaveGroupDTO(leaveId, groupId, memberId, reason, GroupPolicy.PENDING)));
+            int leaveId = insertLeaveRequest(conn, query, groupId, memberId, reason);
             LeaveConsentDAO dao = new LeaveConsentDAO();
             for (GroupMemberView m : members) {
                 if (m.getStudentId() != memberId) {
@@ -234,6 +233,29 @@ public class GroupService {
             tx.commit();
             return leaveId;
         }
+    }
+
+    private int insertLeaveRequest(Connection conn, GroupQueryDAO query, int groupId, int memberId, String reason) throws SQLException {
+        LeaveGroupDAO dao = new LeaveGroupDAO();
+        int leaveId = query.nextLeaveId();
+        for (int attempt = 0; attempt < 3; attempt++) {
+            LeaveGroupDTO request = new LeaveGroupDTO(leaveId, groupId, memberId, reason, GroupPolicy.PENDING);
+            try {
+                requireOneRow(dao.insert(conn, request));
+                return leaveId;
+            } catch (SQLException e) {
+                if (e.getErrorCode() != 1 && !"23505".equals(e.getSQLState())) {
+                    throw e;
+                }
+                // 다른 그룹이 같은 번호를 먼저 쓴 경우에만 새 번호로 다시 신청한다.
+                int nextId = query.nextLeaveId();
+                if (nextId == leaveId) {
+                    throw e;
+                }
+                leaveId = nextId;
+            }
+        }
+        throw new GroupException(409, "퇴실 요청이 몰리고 있습니다. 잠시 후 다시 신청해 주세요.");
     }
 
     public void answerLeave(int groupId, int memberId, int leaveId, String agreed) throws SQLException {
